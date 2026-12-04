@@ -1,9 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Software from "./Software";
 import Networking from "./Networking";
-import { NAVBAR_H, GAP, BUTTONS_H, STAGE_TOP } from "../Constants";
-
-const release = `calc(100vh - ${STAGE_TOP}px)`;
+import { NAVBAR_H, GAP, BUTTONS_H } from "../Constants";
 
 type View = "empty" | "software" | "networking";
 
