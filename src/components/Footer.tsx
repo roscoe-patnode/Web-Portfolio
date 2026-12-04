@@ -1,17 +1,13 @@
-interface FooterProps {
-  github: string;
-  linkedin: string;
-  email: string;
-}
+import { GITHUB, LINKEDIN, EMAIL } from "../Constants";
 
-function Footer({ github, linkedin, email } : FooterProps) {
+function Footer() {
   return (
     <footer className="relative bg-gradient-to-br from-hover-btnbg to-header py-12">
       <div className="max-w-5xl lg:place-self-center lg:flex pb-20 sm:pl-5 lg:pl-0">
         <div className="w-sm mx-auto">
           <div className="font-lexend-exa w-auto text-xl font-extrabold text-subheader pb-2">Say Hi!</div>
-          <div className="font-inter w-full text-lg text-pagebg-sec pb-1"><a className="hover:underline" href={linkedin} target="_blank">LinkedIn</a></div>
-          <div className="font-inter w-full text-lg text-pagebg-sec pb-1"><a className="hover:underline" href={"mailto:" + email} target="_blank">{email}</a></div>
+          <div className="font-inter w-full text-lg text-pagebg-sec pb-1"><a className="hover:underline" href={LINKEDIN} target="_blank">LinkedIn</a></div>
+          <div className="font-inter w-full text-lg text-pagebg-sec pb-1"><a className="hover:underline" href={"mailto:" + EMAIL} target="_blank">{EMAIL}</a></div>
         </div>
         <div className="w-sm mx-auto">
           <div className="font-lexend-exa w-auto text-xl font-extrabold text-subheader pb-2">GitHub Projects</div>
@@ -20,7 +16,7 @@ function Footer({ github, linkedin, email } : FooterProps) {
         </div>
         <div className="w-sm mx-auto">
           <div className="font-lexend-exa w-auto text-xl font-extrabold text-subheader pb-2">Other</div>
-          <div className="font-inter w-full text-lg text-pagebg-sec pb-1"><a className="hover:underline" href={github} target="_blank">GitHub</a></div>
+          <div className="font-inter w-full text-lg text-pagebg-sec pb-1"><a className="hover:underline" href={GITHUB} target="_blank">GitHub</a></div>
         </div>
       </div>
       <hr className="pb-10 max-w-5xl mx-auto text-pagebg-sec"/>

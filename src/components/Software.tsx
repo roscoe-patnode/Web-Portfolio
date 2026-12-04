@@ -1,50 +1,78 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, KeyboardEvent } from "react";
+import type { ReactNode } from "react";
+import { PROJECTS } from "../Constants";
 
-const TYPE_SPEED_MS = 15;
+const TYPE_SPEED_MS = 10;
 
-const PROJECTS = [
-  {
-    title: "Event Connect",
-    description:
-    `
-      This web application facilitates communication while host events between the Venue Administrator, Venue Staff, and Event Manager. 
-      It allows a Venue Administrator to add information about the Venue including available rooms and layouts for any particular room.
-      The Venue Administrator can then invite Venue Staff and Event Managers to the Venue. The Event Managers can create an Event which they can also create tickets for the Venue Staff to fulfill.
-      The Venue Staff can see the tickets that are related to their Venue and then update the status of the tickets.
-      The app was made by a group composed of me and four other students using
-      Svelte,
-      TypeScript, and a
-      PostgreSQL database using Supabase.
-      One of my contributions was designing the database to store information about user accounts, venues, events, and tickets.
-      I also made the page for the Venue Admin with the functionality previously mentioned.
-    `
-  },
-  {
-    title: "CEP (R Package)",
-    description:
-    `
-      The purpose of this R Package is to optize the calculation of the Cause and Effect Probability (CEP) on any given dataframe using Maximum Likelihood Estimation (MLE) by using C++ and CUDA. This package had some previous work done by a group of 5 students and also a group of international students which was then finished by a group of me and about 10 other students. I was tasked with cleaning up the work done by previous teams which included renaming variables and functions as well as deleting unused function and refactoring spurious code. I also helped with the C++ multithreading in order to make the application run faster and then benchmark the amount of speedup. The optimizations made to the C++ resulted in over 70% improvement in the time it takes to get the final calculations.
-    `
+const COLORS: Record<string, string> = {
+  purple: "text-highlight",
+  dark_purple: "text-subheader",
+  light_purple: "text-project",
+  blue: "text-hover-btnbg"
+};
+const NAMES = Object.keys(COLORS);
+const HL_END = "\u0002";
+const BASE = 0xe000;
+const fmt = (s: string) =>
+  s.replace(/\[([\w-]+)\]\{([^}]*)\}/g, (match, name: string, text: string) => {
+    const i = NAMES.indexOf(name.toLowerCase());
+    return i === -1 ? match : `${String.fromCharCode(BASE + i)}${text}${HL_END}`;
+  });
+function renderTerminalText(text: string): ReactNode[] {
+  const nodes: ReactNode[] = [];
+  let buf = "";
+  let cls = "";
+
+  const flush = () => {
+    if (!buf) return;
+    nodes.push(
+      cls ? (
+        <span key={nodes.length} className={cls}>
+          {buf}
+        </span>
+      ) : (
+        buf
+      )
+    );
+    buf = "";
+  };
+
+  for (const ch of text) {
+    const i = ch.charCodeAt(0) - BASE;
+    if (i >= 0 && i < NAMES.length) {
+      flush();
+      cls = COLORS[NAMES[i]];
+    } else if (ch === HL_END) {
+      flush();
+      cls = "";
+    } else {
+      buf += ch;
+    }
   }
-];
+  flush();
+  return nodes;
+}
 
 const PROMPT = `Select the project you would like to view (0-${PROJECTS.length - 1}):`;
-const MENU = 
+const MENU =
+  "[blue]{" + "=".repeat(PROMPT.length) + "}\n" +
   `${PROMPT}\n` +
-  PROJECTS.map((p, i) => `  [${i}] ${p.title}`).join("\n") +
+  PROJECTS.map((p, i) => `  ${"[blue]{[" + i + "]}"} ${p.title}`).join("\n") +
   "\n> ";
+const CONTINUE = "[blue]{Press Enter to continue ...}";
+
 function Software() {
-    const [output, setOutput] = useState(""); // already printed
-  const [pending, setPending] = useState(MENU); // waiting to be typed out
-  const [input, setInput] = useState(""); // what the user is typing
+  const [output, setOutput] = useState("");
+  const [pending, setPending] = useState(fmt(MENU));
+  const [input, setInput] = useState("");
+  const [mode, setMode] = useState<"menu" | "continue">("menu");
 
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const stickToBottom = useRef(true);
   const busy = pending.length > 0;
 
-  // Print one character at a time
   useEffect(() => {
     if (!pending) return;
     const id = setTimeout(() => {
@@ -54,7 +82,6 @@ function Software() {
     return () => clearTimeout(id);
   }, [pending]);
 
-  // Keep the newest text in view, unless the user has scrolled up to read
   useEffect(() => {
     const el = scrollRef.current;
     if (el && stickToBottom.current) el.scrollTop = el.scrollHeight;
@@ -71,30 +98,52 @@ function Software() {
   };
 
   const focusInput = () => {
-    if (window.getSelection()?.toString()) return; // don't break text selection
+    if (window.getSelection()?.toString()) return;
     inputRef.current?.focus({ preventScroll: true });
   };
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    if (busy) return; // ignore typing while the terminal is printing
+    if (busy || mode === "continue") return;
     stickToBottom.current = true;
     setInput(e.target.value);
   };
 
+  const boxTitle = (title: string): string => {
+    const top = "-".repeat(title.length + 2);
+    const bot = "-".repeat(title.length + 2);
+    return `[blue]{.${top}.\n| ${title} |\n'${bot}'}`;
+  };
+
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key !== "Enter" || busy) return;
+    stickToBottom.current = true;
+
+    if (mode === "continue") {
+      setOutput((o) => o + "\n\n");
+      setPending(fmt(MENU));
+      setMode("menu");
+      return;
+    }
 
     const choice = input.trim();
     const project = /^\d+$/.test(choice) ? PROJECTS[Number(choice)] : undefined;
 
-    stickToBottom.current = true;
+    
     setInput("");
-    setOutput((o) => o + input + "\n"); // echo the answer instantly
-    setPending(
-      project
-        ? `\n${project.description}\n\n${MENU}`
-        : `\nInvalid selection. Enter a number from 0 to ${PROJECTS.length - 1}.\n\n${MENU}`
-    );
+    setOutput((o) => o + input + "\n");
+    
+    if (project) {
+      setPending(
+        `\n${fmt("[dark_purple]{" + project.symbol + "}")}` +
+        `\n${fmt(boxTitle(project.title))}` +
+        `\n${fmt("[purple]{Stack:} " + project.stack.join(", "))}\n` +
+        `\n${fmt(project.description)}` +
+        `\n\n${fmt(CONTINUE)}`
+      );
+      setMode("continue")
+    } else {
+      setPending(`\nInvalid selection. Enter a number from 0 to ${PROJECTS.length - 1}.\n\n\n${fmt(MENU)}`);
+    }
   };
 
   return (
@@ -105,9 +154,9 @@ function Software() {
       <div className="relative flex justify-center items-center rounded-t-2xl py-1 bg-hover-main text-hover-btnbg font-bold text-lg border-b border-white/10">
         <div className="text-center">User - Bash | Software_Devlopment.cmd</div>
         <div className="absolute flex right-4 my-2 gap-2">
-          <span className="size-3 rounded-full bg-red-500" />
-          <span className="size-3 rounded-full bg-yellow-400" />
           <span className="size-3 rounded-full bg-green-500" />
+          <span className="size-3 rounded-full bg-yellow-400" />
+          <span className="size-3 rounded-full bg-red-500" />
         </div>
       </div>
       
@@ -118,7 +167,7 @@ function Software() {
         className="flex-1 mr-1 my-1 min-h-0 overflow-y-auto [scrollbar-width:thin] [scrollbar-color:var(--color-btnbg)_transparent]"
       >
         <pre className="mx-2 py-2 font-termf4 whitespace-pre-wrap break-words">
-          {output}
+          {renderTerminalText(output)}
           {input}
           <span
             className={`inline-block h-[1.1em] w-[0.6em] bg-current align-text-bottom ${
@@ -128,8 +177,7 @@ function Software() {
         </pre>
       </div>
 
-      {/* Hidden input captures keystrokes; it sits outside the scroll area
-          so typing never scrolls the terminal */}
+
       <input
         ref={inputRef}
         value={input}
