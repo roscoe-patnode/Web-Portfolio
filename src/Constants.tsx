@@ -14,7 +14,7 @@ export const STAGE_TOP = NAVBAR_H + GAP + BUTTONS_H;
 export const SKILLS = [
   { title: "Languages", skills: ["C++", "Python", "Java", "TypeScript", "JavaScript", "C#", "R"] },
   { title: "Frontend", skills: ["React", "Svelte", "Tailwind CSS", "Bootstrap CSS", "Plotly", "HTML/CSS"] },
-  { title: "Backend/Integration", skills: ["Data Piplines", "Authentication", "REST APIs", "GraphQL", "Node.js", "Flask", "pandas"] },
+  { title: "Backend/Integration", skills: ["Data Pipelines", "Authentication", "REST APIs", "GraphQL", "Node.js", "Flask", "pandas"] },
   { title: "Databases", skills: ["SQL", "PostgreSQL", "Supabase", "DynamoDB", "Relational Database Design"] },
   { title: "Infrastructure", skills: ["AWS Amplify", "Cloudflare", "Docker", "Linux", "TrueNAS SCALE"] },
   { title: "Tools & Practices", skills: ["Git", "VS Code", "Visual Studio", "Unit Testing"] },
@@ -61,7 +61,7 @@ export const PROJECTS = [
       "[purple]{*} Earlier student teams started the project, and a team of about 11 of us finished it.\n\n" +
       "[purple]{*} I cleaned up inherited code by renaming variables and functions, removing unused functions, and refactoring messy code.\n\n" +
       "[purple]{*} I also helped add C++ multithreading and benchmarked the results.\n\n" +
-      "[purple]{*} The optimizations cut calculation time by over 70%."
+      "[purple]{*} The C++ optimizations cut calculation time by over 70%."
   },
   {
     title: "Portfolio Website",
@@ -77,11 +77,11 @@ export const PROJECTS = [
     stack: ["React", "Tailwind CSS", "Node.js", "AWS", "Cloudflare"],
     description:
     "[purple]{*} The site you're using right now!\n\n" +
-    "[purple]{*} Pushing to a GitHub branch triggers an automatic deployment, and messages sent through the contact form are stored in a database and sent as an email.\n\n" +
+    "[purple]{*} Pushing to a GitHub branch triggers an automatic deployment, and messages sent through the contact form used to be stored in a database and is now sent as an email.\n\n" +
     "[purple]{*} I use GitHub to track versions and milestones."
   },
   {
-    title: "OasisLedger",
+    title: "Oasis Ledger",
     symbol: String.raw`
 .-----------------------------.
 |( $ )                   ( $ )|
@@ -124,7 +124,7 @@ export const NODES = [
     title: "AWS Contract",
     svg: <AWS className="size-full fill-subheader"/>,
     body:
-    "I installed and configured test beds for network devices, then troubleshot unhealthy ones using fiber tools for the physical link and the CLI for device state."
+    "I installed and configured testbeds for network devices, then troubleshot unhealthy ones using fiber tools for the physical link and the CLI for device state."
   },
   {
     title: "Code to Cables",

@@ -10,7 +10,7 @@ function App() {
   return (
     <>
       <NavigationBar />
-      <div className="mx-auto lg:w-5xl">
+      <div className="mx-auto lg:w-6xl">
         <Introduction/>
         <Skills/>
         <Body/>
