@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Software from "./Software";
 import Networking from "./Networking";
-import { NAVBAR_H, GAP, BUTTONS_H } from "../Constants";
 
 type View = "empty" | "software" | "networking";
 
