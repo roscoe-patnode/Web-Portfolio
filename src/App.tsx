@@ -1,5 +1,6 @@
 import Introduction from "./components/Introduction";
 import NavigationBar from "./components/NavigationBar";
+import MobileNotice from "./components/MobileNotice";
 import Body from "./components/Body"
 import CallToAct from "./components/CallToAct";
 import Footer from "./components/Footer";
@@ -10,13 +11,14 @@ function App() {
   return (
     <>
       <NavigationBar />
+      <MobileNotice />
       <div className="mx-auto lg:w-6xl">
-        <Introduction/>
-        <Skills/>
-        <Body/>
-        <CallToAct helpEmail={""}/>
+        <Introduction />
+        <Skills />
+        <Body />
+        <CallToAct />
       </div>
-      <Footer/>
+      <Footer />
     </>
   );
 }

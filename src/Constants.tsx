@@ -3,8 +3,9 @@ import { EthernetPort, GraduationCap } from "lucide-react";
 
 export const GITHUB = "https://github.com/roscoe-patnode";
 export const LINKEDIN = "https://www.linkedin.com/in/roscoe-patnode/";
-export const EMAIL = "inquiry@roscoe.dev";
+export const CONTACT_EMAIL = "contact@roscoe.dev";
 export const HELP_EMAIL = "help@roscoe.dev";
+export const PERSONAL_EMAIL = "rpatnode02@gmail.com";
 
 export const NAVBAR_H = 72;
 export const GAP = 24;

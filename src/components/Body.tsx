@@ -33,7 +33,7 @@ function Body() {
   return (
     <main ref={bodyRef} className="pb-[calc(100vh_-_5rem)]">
       <div className="pt-50" />
-      <div className="sticky z-1 h-20" style={{ top: NAVBAR_H, height: GAP + BUTTONS_H, paddingTop: GAP }}>
+      <div className="z-1 h-20">
         <div className="mx-auto flex h-full max-w-xl items-center justify-center gap-32">
           <button
             className="hover:cursor-pointer border-4 border-btnbg bg-main font-bold font-inter py-2 px-5 text-btnbg hover:bg-hover-main hover:text-hover-btnbg hover:border-hover-btnbg rounded-full"

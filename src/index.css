@@ -5,12 +5,13 @@ body {
   background-color: #F6F4FB;
   width: auto;
   margin: 0px 0px;
-  scrollbar-gutter: stable;
-  @apply max-w-screen overflow-x-hidden;
+  /* scrollbar-gutter: stable; */
+  @apply max-w-screen overflow-x-clip;
 }
 
 html {
   scroll-behavior: smooth;
+  padding-right: 0 !important;
 }
 
 

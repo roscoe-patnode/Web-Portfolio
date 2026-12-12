@@ -1,4 +1,4 @@
-import { GITHUB, LINKEDIN, EMAIL } from "../Constants";
+import { GITHUB, LINKEDIN, CONTACT_EMAIL } from "../Constants";
 
 function Footer() {
   return (
@@ -7,7 +7,7 @@ function Footer() {
         <div className="w-sm mx-auto">
           <div className="font-lexend-exa w-auto text-xl font-extrabold text-subheader pb-2">Say Hi!</div>
           <div className="font-inter w-full text-lg text-pagebg-sec pb-1"><a className="hover:underline" href={LINKEDIN} target="_blank">LinkedIn</a></div>
-          <div className="font-inter w-full text-lg text-pagebg-sec pb-1"><a className="hover:underline" href={"mailto:" + EMAIL} target="_blank">{EMAIL}</a></div>
+          <div className="font-inter w-full text-lg text-pagebg-sec pb-1"><a className="hover:underline" href={"mailto:" + CONTACT_EMAIL} target="_blank">{CONTACT_EMAIL}</a></div>
         </div>
         <div className="w-sm mx-auto">
           <div className="font-lexend-exa w-auto text-xl font-extrabold text-subheader pb-2">GitHub Projects</div>
