@@ -12,7 +12,7 @@ function App() {
     <>
       <NavigationBar />
       <MobileNotice />
-      <div className="mx-auto lg:w-6xl">
+      <div className="mx-auto lg:w-6xl max-w-screen">
         <Introduction />
         <Skills />
         <Body />

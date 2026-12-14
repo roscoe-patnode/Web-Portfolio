@@ -153,7 +153,7 @@ function Software() {
     >
       <div className="relative flex justify-center items-center rounded-t-2xl py-1 bg-hover-main text-hover-btnbg font-bold text-lg border-b border-white/10">
         <div className="text-center">User - Bash | Software_Devlopment.cmd</div>
-        <div className="absolute flex right-4 my-2 gap-2">
+        <div className="absolute flex right-4 my-2 gap-2 hidden sm:block">
           <span className="size-3 rounded-full bg-green-500" />
           <span className="size-3 rounded-full bg-yellow-400" />
           <span className="size-3 rounded-full bg-red-500" />

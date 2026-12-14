@@ -4,7 +4,7 @@ import { NAVBAR_H } from "../Constants";
 function NavigationBar() {
   return (
   <>
-    <nav className="bg-gradient-to-r from-subheader to-navbg sticky top-0 h-auto w-full z-10 before:absolute before:top-[-100vh] before:left-0 before:right-0 before:h-[100vh] before:bg-gradient-to-r before:from-subheader before:to-navbg">
+    <nav className="bg-gradient-to-r from-subheader to-navbg sticky top-0 h-auto w-screen z-10 before:absolute before:top-[-100vh] before:left-0 before:right-0 before:h-[100vh] before:bg-gradient-to-r before:from-subheader before:to-navbg">
       <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
         <div className="relative flex items-center justify-between" style={{height: NAVBAR_H}}>
           <div className="flex flex-1 items-center sm:items-stretch justify-start">
