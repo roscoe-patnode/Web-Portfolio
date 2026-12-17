@@ -1,11 +1,24 @@
 import { Textarea } from "@headlessui/react";
 import { Dialog, DialogPanel, DialogTitle, Description } from "@headlessui/react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { HELP_EMAIL} from "../Constants";
-
+import { Turnstile, type TurnstileInstance } from "@marsidev/react-turnstile";
 
 
 function CallToAct() {
+  const [token, setToken] = useState("");
+  const turnstileRef = useRef<TurnstileInstance>(null);
+
+  const [source] = useState(() => {
+    try {
+      const fromUrl = window.location.pathname.split("/")[1];
+      if (fromUrl) sessionStorage.setItem("source", fromUrl);
+      return sessionStorage.getItem("source") ?? "direct";
+    } catch {
+      return "direct";
+    }
+  });
+
   let [isOpen, setIsOpen] = useState(false);
   let [messageSuccess, setSuccess] = useState(false);
   function close() {
@@ -26,6 +39,8 @@ function CallToAct() {
           name: data.get("name"),
           email: data.get("email"),
           message: data.get("message"),
+          source: source,
+          token: token,
           website: data.get("website") ?? "", // honeypot
         }),
       });
@@ -36,18 +51,11 @@ function CallToAct() {
       console.error(err);
       setSuccess(false);
     } finally {
-      // setSending(false);
       setIsOpen(true);
+      turnstileRef.current?.reset();
+      setToken("");
     }
   };
-
-  // useEffect(() => {
-  //   if (isOpen) {
-  //     setTimeout(() => {
-  //       document.documentElement.style.paddingRight = '0px';
-  //     }, 0);
-  //   }
-  // }, [isOpen]);
 
   return (
     <div className="mx-auto pt-70 pb-30 max-w-xl">
@@ -65,21 +73,20 @@ function CallToAct() {
             <input className="w-full py-0.5 px-1" type="email" name="email" autoComplete="email" id="email" placeholder="Enter your Email" required/>
             <hr className="text-subheader rounded-sm border-1"/>
           </div>
+          <div>
+            <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute left-[-9999px]" />
+          </div>
         </div>
         <div className="w-full px-5">
           <label className="font-inter font-semibold text-hover-main" htmlFor="message">Message</label>
           <Textarea className="w-full h-20 py-0.5 px-1" name="message" id="message" placeholder="What's on your mind?" required/>
           <hr className="text-subheader rounded-sm border-1"/>
         </div>
-        <input
-          name="website"
-          tabIndex={-1}
-          autoComplete="off"
-          aria-hidden="true"
-          className="absolute left-[-9999px]"
-        />
-        <div className="text-center pt-10">
-          <button type="submit" className="hover:cursor-pointer bg-btnbg font-bold font-inter py-2 px-5 text-btntxt text-lg hover:bg-hover-btnbg hover:text-hover-btntxt rounded-full">Send</button>
+        <Turnstile className="flex justify-center pt-4" ref={turnstileRef} siteKey={import.meta.env.VITE_TURNSTILE_SITE_KEY} onSuccess={setToken} onExpire={() => setToken("")}/>
+        <div className="text-center pt-6">
+          <button type="submit" disabled={!token} className="bg-btnbg font-bold font-inter py-2 px-5 text-btntxt text-lg rounded-full disabled:grayscale-100 disabled:cursor-not-allowed enabled:hover:cursor-pointer enabled:hover:bg-hover-btnbg enabled:hover:text-hover-btntxt">
+            Send
+          </button>
         </div>
       </form>
       <Dialog open={isOpen} onClose={close}>

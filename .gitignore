@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets
+*.env
+.env*
+.env
+*.dev.vars
+.dev.vars*
+.dev.vars
